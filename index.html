@@ -332,7 +332,8 @@ async function saveStateToStorage(){
   try{
     await fetch(GAS_URL, {
       method:'POST',
-      headers:{ 'Content-Type':'text/plain;charset=utf-8' }, // application/jsonはCORSプリフライトで失敗するため注意
+      mode:'no-cors', // GASへのPOSTはCORSでブロックされる環境があるため、レスポンスを読まない前提で送信
+      headers:{ 'Content-Type':'text/plain;charset=utf-8' },
       body: JSON.stringify(state)
     });
     return true;
